@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://estimate.local/schemas/estimate.schema.json",
+  "title": "EstiMate project estimate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "generator",
+    "project",
+    "sourceFiles",
+    "summary",
+    "rates",
+    "phases",
+    "scope",
+    "risks",
+    "timeline",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "runId"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "model": { "type": "string" },
+        "runId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "name", "client", "currency", "status", "summary", "createdAt", "updatedAt"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "client": { "type": "string", "minLength": 1 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "status": { "enum": ["draft", "review", "ready"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "createdAt": { "type": "string", "format": "date" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "sourceFiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind"],
+        "properties": {
+          "path": { "type": "string", "pattern": "^input/" },
+          "kind": { "enum": ["brief", "requirements", "design", "api", "data", "commercial", "other"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalHours", "hoursLow", "hoursHigh", "baseCost", "contingencyPercent", "contingencyAmount", "totalNet", "priceLow", "priceHigh", "durationWeeksLow", "durationWeeksHigh", "confidence", "confidenceLabel"],
+      "properties": {
+        "totalHours": { "type": "integer", "minimum": 1 },
+        "hoursLow": { "type": "integer", "minimum": 1 },
+        "hoursHigh": { "type": "integer", "minimum": 1 },
+        "baseCost": { "type": "integer", "minimum": 0 },
+        "contingencyPercent": { "type": "number", "minimum": 0, "maximum": 50 },
+        "contingencyAmount": { "type": "integer", "minimum": 0 },
+        "totalNet": { "type": "integer", "minimum": 0 },
+        "priceLow": { "type": "integer", "minimum": 0 },
+        "priceHigh": { "type": "integer", "minimum": 0 },
+        "durationWeeksLow": { "type": "integer", "minimum": 1 },
+        "durationWeeksHigh": { "type": "integer", "minimum": 1 },
+        "confidence": { "type": "integer", "minimum": 25, "maximum": 95 },
+        "confidenceLabel": { "enum": ["low", "medium", "high"] }
+      }
+    },
+    "rates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "hourlyRate"],
+        "properties": {
+          "role": { "type": "string", "minLength": 1 },
+          "hourlyRate": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/phase" }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objectives", "inScope", "outOfScope", "deliverables", "assumptions", "openQuestions"],
+      "properties": {
+        "objectives": { "$ref": "#/$defs/stringList" },
+        "inScope": { "$ref": "#/$defs/stringList" },
+        "outOfScope": { "$ref": "#/$defs/stringList" },
+        "deliverables": { "$ref": "#/$defs/stringList" },
+        "assumptions": { "type": "array", "items": { "$ref": "#/$defs/assumption" } },
+        "openQuestions": { "type": "array", "items": { "$ref": "#/$defs/question" } }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/risk" }
+    },
+    "timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["note", "milestones"],
+      "properties": {
+        "note": { "type": "string" },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "weekStart", "weekEnd"],
+            "properties": {
+              "name": { "type": "string" },
+              "weekStart": { "type": "integer", "minimum": 1 },
+              "weekEnd": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "source"],
+        "properties": {
+          "claim": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "pattern": "^input/" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stringList": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "role", "hoursLow", "hoursLikely", "hoursHigh", "hoursExpected", "cost"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "hoursLow": { "type": "integer", "minimum": 1 },
+        "hoursLikely": { "type": "integer", "minimum": 1 },
+        "hoursHigh": { "type": "integer", "minimum": 1 },
+        "hoursExpected": { "type": "integer", "minimum": 1 },
+        "cost": { "type": "integer", "minimum": 0 },
+        "source": { "type": "string" }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "hoursExpected", "cost", "color", "tasks"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "hoursExpected": { "type": "integer", "minimum": 1 },
+        "cost": { "type": "integer", "minimum": 0 },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "tasks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/task" } }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "impact"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "text": { "type": "string", "minLength": 1 },
+        "impact": { "enum": ["low", "medium", "high"] },
+        "source": { "type": "string" }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "impact"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "text": { "type": "string", "minLength": 1 },
+        "impact": { "enum": ["low", "medium", "high"] }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "description", "probability", "impact", "impactHoursLow", "impactHoursHigh", "mitigation"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "probability": { "enum": ["low", "medium", "high"] },
+        "impact": { "enum": ["low", "medium", "high"] },
+        "impactHoursLow": { "type": "integer", "minimum": 0 },
+        "impactHoursHigh": { "type": "integer", "minimum": 0 },
+        "mitigation": { "type": "string", "minLength": 1 },
+        "source": { "type": "string" }
+      }
+    }
+  }
+}

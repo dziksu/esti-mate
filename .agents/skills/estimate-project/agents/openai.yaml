@@ -1,0 +1,7 @@
+interface:
+  display_name: "Estimate project"
+  short_description: "Generate validated read-only project estimates"
+  default_prompt: "Use $estimate-project to estimate projects/<slug> from its input files."
+
+policy:
+  allow_implicit_invocation: false

@@ -7,3 +7,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## EstiMate operating model
+
+The Next.js application is a read-only renderer for estimation artifacts. It must not call an LLM or mutate files from the browser.
+
+Project estimation is an explicit, user-invoked workflow. For Codex, start it only when the user invokes `$estimate-project projects/<slug>`. The project skill at `.agents/skills/estimate-project/SKILL.md` is the canonical workflow shared by all supported agents. The agent writes artifacts only to that project's `output/` directory and validates them with `bun run validate:projects`.
+
+Human users place source documents in `projects/<slug>/input/` and invoke the agent manually. Never start estimation just because a project directory exists. Application development and project estimation are separate workflows: never modify app code as part of an estimation run.

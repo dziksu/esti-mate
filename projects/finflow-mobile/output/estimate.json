@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-08-20T08:45:00.000Z",
+  "generator": {
+    "name": "EstiMate agent",
+    "model": "manual agent run",
+    "runId": "finflow-mobile-v1"
+  },
+  "project": {
+    "slug": "finflow-mobile",
+    "name": "FinFlow Mobile",
+    "client": "Northstar Finance",
+    "currency": "PLN",
+    "status": "review",
+    "summary": "Responsywna platforma finansów osobistych z KYC, open bankingiem, budżetami, alertami i panelem operacyjnym.",
+    "createdAt": "2026-08-18",
+    "updatedAt": "2026-08-20T08:45:00.000Z"
+  },
+  "sourceFiles": [
+    {
+      "path": "input/brief.md",
+      "kind": "brief",
+      "note": "Primary product and delivery brief"
+    }
+  ],
+  "summary": {
+    "totalHours": 600,
+    "hoursLow": 436,
+    "hoursHigh": 770,
+    "baseCost": 130100,
+    "contingencyPercent": 12,
+    "contingencyAmount": 15612,
+    "totalNet": 145712,
+    "priceLow": 105800,
+    "priceHigh": 187200,
+    "durationWeeksLow": 14,
+    "durationWeeksHigh": 18,
+    "confidence": 71,
+    "confidenceLabel": "medium"
+  },
+  "rates": [
+    { "role": "Discovery Lead", "hourlyRate": 240 },
+    { "role": "Product Designer", "hourlyRate": 210 },
+    { "role": "Frontend Developer", "hourlyRate": 220 },
+    { "role": "Backend Developer", "hourlyRate": 230 },
+    { "role": "QA Engineer", "hourlyRate": 180 },
+    { "role": "Delivery Manager", "hourlyRate": 200 }
+  ],
+  "phases": [
+    {
+      "id": "discovery-architecture",
+      "name": "Discovery i architektura",
+      "description": "Doprecyzowanie procesów, dostawców i rozwiązania technicznego.",
+      "hoursExpected": 40,
+      "cost": 9380,
+      "color": "#8267e8",
+      "tasks": [
+        { "id": "requirements-workshops", "name": "Warsztaty wymagań i mapa procesów", "role": "Discovery Lead", "hoursLow": 12, "hoursLikely": 18, "hoursHigh": 26, "hoursExpected": 18, "cost": 4320, "source": "input/brief.md" },
+        { "id": "solution-architecture", "name": "Architektura, integracje i model danych", "role": "Backend Developer", "hoursLow": 16, "hoursLikely": 22, "hoursHigh": 30, "hoursExpected": 22, "cost": 5060, "source": "input/brief.md" }
+      ]
+    },
+    {
+      "id": "ux-ui-design",
+      "name": "UX/UI Design",
+      "description": "Przepływy, system wizualny i kompletny prototyp responsywny.",
+      "hoursExpected": 68,
+      "cost": 14280,
+      "color": "#f0a36e",
+      "tasks": [
+        { "id": "user-flows", "name": "User flows i architektura informacji", "role": "Product Designer", "hoursLow": 18, "hoursLikely": 24, "hoursHigh": 30, "hoursExpected": 24, "cost": 5040, "source": "input/brief.md" },
+        { "id": "design-foundations", "name": "Podstawy design systemu", "role": "Product Designer", "hoursLow": 14, "hoursLikely": 20, "hoursHigh": 26, "hoursExpected": 20, "cost": 4200, "source": "input/brief.md" },
+        { "id": "responsive-prototype", "name": "Kluczowe ekrany i prototyp", "role": "Product Designer", "hoursLow": 16, "hoursLikely": 24, "hoursHigh": 32, "hoursExpected": 24, "cost": 5040, "source": "input/brief.md" }
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "description": "Responsywna aplikacja klienta oraz panel operacyjny.",
+      "hoursExpected": 168,
+      "cost": 36960,
+      "color": "#5686e8",
+      "tasks": [
+        { "id": "frontend-foundation", "name": "Fundament aplikacji i uwierzytelnianie", "role": "Frontend Developer", "hoursLow": 24, "hoursLikely": 32, "hoursHigh": 42, "hoursExpected": 32, "cost": 7040, "source": "input/brief.md" },
+        { "id": "finance-dashboard", "name": "Dashboard, konta i transakcje", "role": "Frontend Developer", "hoursLow": 28, "hoursLikely": 40, "hoursHigh": 52, "hoursExpected": 40, "cost": 8800, "source": "input/brief.md" },
+        { "id": "budgets-alerts-ui", "name": "Budżety, alerty i ustawienia", "role": "Frontend Developer", "hoursLow": 28, "hoursLikely": 40, "hoursHigh": 52, "hoursExpected": 40, "cost": 8800, "source": "input/brief.md" },
+        { "id": "operations-panel", "name": "Panel operacyjny", "role": "Frontend Developer", "hoursLow": 24, "hoursLikely": 32, "hoursHigh": 40, "hoursExpected": 32, "cost": 7040, "source": "input/brief.md" },
+        { "id": "responsive-accessibility", "name": "Responsywność, i18n i dostępność", "role": "Frontend Developer", "hoursLow": 18, "hoursLikely": 24, "hoursHigh": 30, "hoursExpected": 24, "cost": 5280, "source": "input/brief.md" }
+      ]
+    },
+    {
+      "id": "backend-integrations",
+      "name": "Backend i integracje",
+      "description": "API, dane finansowe, KYC, synchronizacja i administracja.",
+      "hoursExpected": 204,
+      "cost": 46920,
+      "color": "#42aa8b",
+      "tasks": [
+        { "id": "identity-data-model", "name": "Tożsamość, uprawnienia i model danych", "role": "Backend Developer", "hoursLow": 30, "hoursLikely": 40, "hoursHigh": 50, "hoursExpected": 40, "cost": 9200, "source": "input/brief.md" },
+        { "id": "open-banking-api", "name": "Open banking i synchronizacja", "role": "Backend Developer", "hoursLow": 28, "hoursLikely": 40, "hoursHigh": 52, "hoursExpected": 40, "cost": 9200, "source": "input/brief.md" },
+        { "id": "transactions-budgets-api", "name": "Transakcje, kategorie i budżety", "role": "Backend Developer", "hoursLow": 28, "hoursLikely": 40, "hoursHigh": 52, "hoursExpected": 40, "cost": 9200, "source": "input/brief.md" },
+        { "id": "kyc-integration", "name": "Integracja KYC i obsługa statusów", "role": "Backend Developer", "hoursLow": 26, "hoursLikely": 36, "hoursHigh": 46, "hoursExpected": 36, "cost": 8280, "source": "input/brief.md" },
+        { "id": "notifications-admin-api", "name": "Powiadomienia i API panelu operacyjnego", "role": "Backend Developer", "hoursLow": 24, "hoursLikely": 32, "hoursHigh": 40, "hoursExpected": 32, "cost": 7360, "source": "input/brief.md" },
+        { "id": "observability-security", "name": "Monitoring, audyt i hardening", "role": "Backend Developer", "hoursLow": 12, "hoursLikely": 16, "hoursHigh": 20, "hoursExpected": 16, "cost": 3680, "source": "input/brief.md" }
+      ]
+    },
+    {
+      "id": "qa-stabilization",
+      "name": "QA i stabilizacja",
+      "description": "Plan testów, automatyzacja oraz odbiór wydania.",
+      "hoursExpected": 72,
+      "cost": 12960,
+      "color": "#d8799d",
+      "tasks": [
+        { "id": "test-plan", "name": "Plan testów i przygotowanie przypadków", "role": "QA Engineer", "hoursLow": 12, "hoursLikely": 16, "hoursHigh": 20, "hoursExpected": 16, "cost": 2880, "source": "input/brief.md" },
+        { "id": "automated-tests", "name": "Automatyzacja ścieżek krytycznych", "role": "QA Engineer", "hoursLow": 24, "hoursLikely": 32, "hoursHigh": 40, "hoursExpected": 32, "cost": 5760, "source": "input/brief.md" },
+        { "id": "acceptance-stabilization", "name": "Testy akceptacyjne i stabilizacja", "role": "QA Engineer", "hoursLow": 18, "hoursLikely": 24, "hoursHigh": 30, "hoursExpected": 24, "cost": 4320, "source": "input/brief.md" }
+      ]
+    },
+    {
+      "id": "delivery-release",
+      "name": "Delivery i wdrożenie",
+      "description": "Koordynacja, przygotowanie produkcji i przekazanie.",
+      "hoursExpected": 48,
+      "cost": 9600,
+      "color": "#8f9bad",
+      "tasks": [
+        { "id": "delivery-management", "name": "Koordynacja, statusy i review", "role": "Delivery Manager", "hoursLow": 24, "hoursLikely": 32, "hoursHigh": 40, "hoursExpected": 32, "cost": 6400, "source": "input/brief.md" },
+        { "id": "release-handover", "name": "Wdrożenie, dokumentacja i handover", "role": "Delivery Manager", "hoursLow": 12, "hoursLikely": 16, "hoursHigh": 20, "hoursExpected": 16, "cost": 3200, "source": "input/brief.md" }
+      ]
+    }
+  ],
+  "scope": {
+    "objectives": [
+      "Dać klientom jeden obraz kont, transakcji i miesięcznych budżetów.",
+      "Zapewnić operacjom wgląd w KYC, połączenia bankowe i błędy synchronizacji."
+    ],
+    "inScope": [
+      "Rejestracja, logowanie i role dostępu",
+      "Zewnętrzny proces KYC i obsługa jego statusów",
+      "Połączenie kont przez jednego dostawcę open banking",
+      "Lista i kategoryzacja transakcji",
+      "Budżety miesięczne oraz alerty progowe",
+      "Responsywny panel operacyjny",
+      "Język polski i angielski",
+      "Wdrożenie w regionie UE"
+    ],
+    "outOfScope": [
+      "Inicjowanie płatności",
+      "Natywne aplikacje iOS i Android",
+      "Zaawansowane prognozy finansowe",
+      "Migracja danych historycznych z nieokreślonych źródeł"
+    ],
+    "deliverables": [
+      "Prototyp UX/UI i podstawowy design system",
+      "Responsywna aplikacja webowa klienta",
+      "Panel operacyjny",
+      "API, model danych i integracje",
+      "Automatyczne testy krytycznych ścieżek",
+      "Środowisko produkcyjne i dokumentacja przekazania"
+    ],
+    "assumptions": [
+      { "id": "one-open-banking-provider", "text": "Pierwsze wydanie integruje jednego dostawcę open banking.", "impact": "high", "source": "input/brief.md" },
+      { "id": "client-supplies-content", "text": "Klient dostarcza brand guidelines, treści prawne i tłumaczenia.", "impact": "medium", "source": "input/brief.md" },
+      { "id": "responsive-web-only", "text": "Zakres dotyczy aplikacji webowej, bez natywnych aplikacji mobilnych.", "impact": "high", "source": "input/brief.md" },
+      { "id": "two-person-engineering-team", "text": "Realizacja zakłada równoległą pracę frontend i backend z dostępem QA w trakcie sprintów.", "impact": "medium" }
+    ],
+    "openQuestions": [
+      { "id": "kyc-provider", "text": "Który dostawca KYC zostanie wybrany i czy udostępnia środowisko testowe?", "impact": "high" },
+      { "id": "open-banking-provider", "text": "Który dostawca open banking i jaki zakres danych obejmuje licencja?", "impact": "high" },
+      { "id": "payments-v1", "text": "Czy inicjowanie płatności ma wejść do pierwszej wersji?", "impact": "high" },
+      { "id": "retention-volume", "text": "Jaki jest wolumen transakcji i wymagana retencja danych?", "impact": "medium" }
+    ]
+  },
+  "risks": [
+    { "id": "provider-selection", "title": "Nieznani dostawcy KYC i open banking", "description": "Różnice w API i procesach dostawców mogą zmienić zakres obu integracji.", "probability": "high", "impact": "high", "impactHoursLow": 24, "impactHoursHigh": 64, "mitigation": "Wybrać dostawców i wykonać spike integracyjny podczas discovery.", "source": "input/brief.md" },
+    { "id": "payment-initiation", "title": "Niezamknięty zakres płatności", "description": "Inicjowanie płatności wymaga dodatkowych przepływów, bezpieczeństwa i testów.", "probability": "medium", "impact": "high", "impactHoursLow": 48, "impactHoursHigh": 96, "mitigation": "Pozostawić poza pierwszym wydaniem lub wycenić jako osobny wariant.", "source": "input/brief.md" },
+    { "id": "data-retention", "title": "Nieznany wolumen i retencja danych", "description": "Brak danych utrudnia dobór strategii synchronizacji i archiwizacji.", "probability": "medium", "impact": "medium", "impactHoursLow": 12, "impactHoursHigh": 32, "mitigation": "Potwierdzić wolumen oraz zasady retencji przed zamknięciem architektury.", "source": "input/brief.md" }
+  ],
+  "timeline": {
+    "note": "Zakłada równoległą pracę designu, frontendu i backendu oraz terminowe decyzje dostawców.",
+    "milestones": [
+      { "name": "Discovery i decyzje integracyjne", "weekStart": 1, "weekEnd": 2 },
+      { "name": "UX/UI i fundament techniczny", "weekStart": 2, "weekEnd": 5 },
+      { "name": "Implementacja produktu", "weekStart": 4, "weekEnd": 13 },
+      { "name": "QA, UAT i wdrożenie", "weekStart": 12, "weekEnd": 16 }
+    ]
+  },
+  "evidence": [
+    { "claim": "Produkt ma agregować konta i transakcje klientów detalicznych.", "source": "input/brief.md" },
+    { "claim": "KYC oraz open banking korzystają z zewnętrznych dostawców, którzy nie zostali wybrani.", "source": "input/brief.md" },
+    { "claim": "Aplikacja i panel operacyjny mają być responsywnymi aplikacjami webowymi.", "source": "input/brief.md" },
+    { "claim": "Rozwiązanie ma obsługiwać język polski i angielski oraz hosting w UE.", "source": "input/brief.md" }
+  ]
+}

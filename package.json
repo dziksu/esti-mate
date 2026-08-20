@@ -2,13 +2,17 @@
   "name": "esti-mate",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate:projects": "bun scripts/validate-projects.ts",
+    "check": "bun run validate:projects && bun run lint && bun run build"
   },
   "dependencies": {
+    "lucide-react": "^1.33.0",
     "next": "16.3.1",
     "react": "19.2.8",
     "react-dom": "19.2.8"
