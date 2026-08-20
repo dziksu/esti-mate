@@ -1,12 +1,13 @@
 # EstiMate
 
-EstiMate is a file-based workspace for producing and reviewing software project estimates with a manually invoked LLM coding agent.
+EstiMate is a file-based workspace for configuring, producing, and reviewing software project estimates with a manually invoked LLM coding agent.
 
-The Next.js application is deliberately read-only. It renders estimation artifacts already present on disk, but it does not upload client documents, call an LLM, edit estimates, or expose a mutation API. A human controls when an agent reads project materials and generates a new estimate.
+The Next.js application renders estimation artifacts from disk and provides a local settings page that persists rates, schedule defaults, contingency, and AI usage level to `config/estimate-settings.json`. A human still controls when an agent reads project materials and generates a new estimate; the browser does not call an LLM.
 
 ## Features
 
-- A read-only dashboard for project scope, effort, cost, schedule, assumptions, risks, and open questions.
+- A dashboard for project scope, effort, cost, schedule, assumptions, risks, and open questions.
+- Editable workspace settings shared by the UI and every supported estimation agent.
 - A versioned estimation method and JSON Schema shared by every supported agent.
 - Manual estimation workflows for Codex, Claude Code, and GitHub Copilot.
 - Filesystem-based inputs and outputs that are easy to inspect, review, and archive.
@@ -36,14 +37,17 @@ Install dependencies:
 bun install
 ```
 
-Validate the included project and start the development server:
+Validate the workspace configuration and included project, then start the development server:
 
 ```bash
+bun run validate:config
 bun run validate:projects
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3030](http://localhost:3030).
+
+Use **Ustawienia** to edit rates and estimation defaults. The local Bun/Next.js process writes changes atomically to [`config/estimate-settings.json`](./config/estimate-settings.json).
 
 ## Generate an estimate
 
@@ -76,7 +80,7 @@ Estimation never starts merely because an agent discovers a project directory. T
 
 ### 3. Review the generated artifacts
 
-The agent reads every usable file in `input/`, applies the canonical estimation method, and writes exactly these artifacts:
+The agent reads every usable file in `input/`, loads the current workspace settings, applies the canonical estimation method, and writes exactly these artifacts:
 
 ```text
 projects/acme-platform/
@@ -103,12 +107,14 @@ bun dev
 
 The validator checks every project under `projects/` against the JSON Schema and verifies important numerical reconciliations.
 
-## Read-only boundary
+## Persistence model
 
 The repository separates two responsibilities:
 
-1. The manually invoked coding agent may read `projects/<slug>/input/` and write only to the matching `projects/<slug>/output/` directory.
-2. The web application may read generated output and render it, but it must never mutate files or call an LLM.
+1. The `/settings` page may update only `config/estimate-settings.json` through a validated Server Action. These values become defaults for future estimation runs.
+2. The manually invoked coding agent may read the configuration and `projects/<slug>/input/`, then write only to the matching `projects/<slug>/output/` directory.
+3. Generated estimates are snapshots. Editing workspace settings does not retroactively recalculate existing project output.
+4. The browser does not invoke an LLM; generating or refreshing an estimate remains an explicit agent command.
 
 Application development and estimation are also separate workflows. An estimation run must not modify application code, and an application change must not regenerate project estimates unless explicitly requested.
 
@@ -125,7 +131,7 @@ The Codex and Claude skills disable implicit invocation. The Copilot custom agen
 
 ## Estimation contracts
 
-The source of truth lives in [`instructions/`](./instructions):
+The estimation source of truth consists of the editable [`config/estimate-settings.json`](./config/estimate-settings.json) and the versioned contracts in [`instructions/`](./instructions):
 
 - [`estimation-method.md`](./instructions/estimation-method.md) defines evidence handling, uncertainty, hours, cost, contingency, confidence, and scheduling rules.
 - [`output-contract.md`](./instructions/output-contract.md) describes the generated artifact set and field semantics.
@@ -141,6 +147,7 @@ Generated Markdown may explain the estimate in more detail, but it must never co
 ├── .claude/                 # Claude Code adapter
 ├── .github/                 # GitHub Copilot instructions and agent
 ├── app/                     # Next.js routes and UI components
+├── config/                  # Editable workspace estimation defaults
 ├── instructions/            # Estimation method and output contracts
 ├── lib/                     # Project loading, types, and reconciliation
 ├── projects/                # Per-project input and generated output
@@ -155,11 +162,13 @@ Generated Markdown may explain the estimate in more detail, but it must never co
 | Command | Purpose |
 | --- | --- |
 | `bun dev` | Start the local Next.js development server |
+| `bun run validate:config` | Validate the persisted workspace configuration |
 | `bun run validate:projects` | Validate all generated project artifacts |
+| `bun test` | Run Bun unit tests |
 | `bun run lint` | Run ESLint |
 | `bun run build` | Create a production build |
 | `bun start` | Start the production server after a build |
-| `bun run check` | Run project validation, lint, and production build |
+| `bun run check` | Validate config/projects, run tests, lint, and production build |
 
 `next build` uses Turbopack by default. In a constrained environment where Turbopack cannot bind its internal process port, run:
 
@@ -183,6 +192,8 @@ Run `bun run check` after completing the change.
 ## Data handling
 
 Project inputs and generated proposals may contain confidential client information. Review what is stored under `projects/` before committing the repository or publishing it remotely. EstiMate does not transmit these files by itself; the manually selected coding agent operates according to its own runtime, permissions, and data policy.
+
+Settings writes are intentionally restricted to requests served from `localhost`, `127.0.0.1`, or `::1`. Add authentication, authorization, CSRF review, and deployment-specific storage before exposing the application on a network.
 
 ## License
 

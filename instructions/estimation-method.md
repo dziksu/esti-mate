@@ -4,6 +4,18 @@ This document defines how an agent turns raw client materials into a defensible 
 
 Write narrative fields and Markdown artifacts in the language requested by the user. If no language is requested, use the language of the primary brief consistently.
 
+## 0. Load workspace configuration
+
+Read `config/estimate-settings.json` before analyzing the project. It is the current workspace source for default currency, rates, contingency, productive hours per week, and AI usage level. Values declared explicitly in the selected project's input take precedence. Existing output is a historical snapshot, not the workspace default.
+
+Apply `aiUsageLevel` as follows:
+
+- `minimal` — organize supplied facts, derive only necessary technical consequences, and calculate the estimate. Do not extrapolate missing product scope; expose it as questions and reduce confidence.
+- `balanced` — use conservative, low-risk estimator assumptions where they make the estimate actionable. Label every such assumption and keep material product decisions open.
+- `extended` — additionally explore reasonable implementation variants and recommend a complete delivery approach. Keep alternatives separate from confirmed scope and label every assumption; never fabricate facts or requirements.
+
+The AI level changes analytical latitude, not the evidence standard. In every mode, source facts, derived consequences, assumptions, and unknowns must remain distinguishable.
+
 ## 1. Establish the evidence base
 
 Inventory every file in `projects/<slug>/input/`. Record each filename in `sourceFiles` and classify statements as:
@@ -45,20 +57,9 @@ Phase hours are the sum of their tasks. Project hours are the sum of phases. Rou
 
 ## 4. Calculate cost
 
-Assign a role and hourly rate to every task. Use rates declared in the project input; otherwise use the existing project output; only then use the workspace defaults below and mark that choice as an assumption.
+Assign a role and hourly rate to every task. Use rates declared in the project input; otherwise use the matching role in `config/estimate-settings.json`. If a required role is absent from both, an existing project output may supply the rate only when you record that reuse as an assumption. Never invent an exchange rate. When the project input selects a currency different from the workspace configuration, it must also provide rates in that currency.
 
-| Role | Default rate (PLN/h) |
-| --- | ---: |
-| Discovery Lead | 240 |
-| Product Designer | 210 |
-| Frontend Developer | 220 |
-| Backend Developer | 230 |
-| QA Engineer | 180 |
-| Delivery Manager | 200 |
-
-For non-PLN projects, never invent an exchange rate. The input must provide rates in the target currency.
-
-Calculate task and phase costs from expected hours. `baseCost` is the reconciled sum before contingency. Add `contingencyPercent` once at project level; do not hide additional buffers inside task hours. Calculate:
+Calculate task and phase costs from expected hours. `baseCost` is the reconciled sum before contingency. Use a contingency declared in the project input or fall back to `defaultContingencyPercent` from the workspace configuration. Add it once at project level; do not hide additional buffers inside task hours. Calculate:
 
 `totalNet = round(baseCost × (1 + contingencyPercent / 100))`
 
@@ -66,7 +67,7 @@ The published range must cover the low/high task scenarios and contingency. Expl
 
 ## 5. Estimate schedule
 
-Schedule is not total hours divided by forty. Account for dependencies, role availability, reviews, and handoffs. Unless the input states otherwise, assume 32 productive hours per full-time person per week and record team composition as an assumption. Express delivery as a week range and provide milestones.
+Schedule is not total hours divided by forty. Account for dependencies, role availability, reviews, and handoffs. Unless the input states otherwise, use `productiveHoursPerWeek` from the workspace configuration for each full-time person and record team composition as an assumption. Express delivery as a week range and provide milestones.
 
 ## 6. Score confidence
 

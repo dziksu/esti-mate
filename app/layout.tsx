@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "EstiMate — AI-powered software estimation",
-  description: "Read-only workspace for auditable, agent-generated software estimates.",
+  description: "Local workspace for auditable, agent-generated software estimates.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

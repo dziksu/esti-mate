@@ -4,12 +4,14 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3030",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "bun test",
+    "validate:config": "bun scripts/validate-workspace-config.ts",
     "validate:projects": "bun scripts/validate-projects.ts",
-    "check": "bun run validate:projects && bun run lint && bun run build"
+    "check": "bun run validate:config && bun run validate:projects && bun test && bun run lint && bun run build"
   },
   "dependencies": {
     "lucide-react": "^1.33.0",

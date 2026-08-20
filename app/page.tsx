@@ -1,7 +1,7 @@
 import { Clock3, Coins, FolderKanban, Gauge, Sparkles } from "lucide-react";
 import { connection } from "next/server";
 import AppShell from "./components/app-shell";
-import { AgentRunCard, ArtifactStrip, MethodCard, MetricCard, ProjectTable, RatesPanel, Topbar } from "./components/estimate-ui";
+import { AgentRunCard, ArtifactStrip, MethodCard, MetricCard, ProjectTable, Topbar } from "./components/estimate-ui";
 import { loadWorkspace } from "@/lib/projects";
 import { formatMoney } from "@/lib/estimate";
 
@@ -24,8 +24,8 @@ export default async function Home() {
           <div className="hero-copy">
             <span className="hero-label"><Sparkles size={14} /> EstiMate workspace</span>
             <h2>Wycena, którą można prześledzić do źródła.</h2>
-            <p>Agent analizuje materiały ręcznie na Twoje polecenie. Ten panel tylko pokazuje wynik — scope, ryzyka, godziny i propozycję.</p>
-            <div className="hero-meta"><span><i /> Bez połączenia z LLM</span><span><i /> Dane z lokalnych plików</span></div>
+            <p>Agent analizuje materiały ręcznie na Twoje polecenie. Panel pokazuje wyniki i zapisuje wspólną konfigurację przyszłych estymacji.</p>
+            <div className="hero-meta"><span><i /> Bez automatycznych wywołań LLM</span><span><i /> Dane z lokalnych plików</span></div>
           </div>
           <div className="hero-visual" aria-hidden="true">
             <div className="preview-card preview-card-back"><span /><span /><span /></div>
@@ -58,7 +58,6 @@ export default async function Home() {
         </div>
         {projects[0] && <ArtifactStrip />}
         <MethodCard />
-        {projects[0] && <RatesPanel estimate={projects[0]} />}
       </main>
     </AppShell>
   );

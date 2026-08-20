@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-08-20T11:00:06.897Z",
+  "workspaceName": "Orbit Studio",
+  "currency": "PLN",
+  "productiveHoursPerWeek": 32,
+  "defaultContingencyPercent": 12,
+  "aiUsageLevel": "balanced",
+  "rates": [
+    {
+      "role": "Discovery Lead",
+      "hourlyRate": 240
+    },
+    {
+      "role": "Product Designer",
+      "hourlyRate": 210
+    },
+    {
+      "role": "Frontend Developer",
+      "hourlyRate": 220
+    },
+    {
+      "role": "Backend Developer",
+      "hourlyRate": 230
+    },
+    {
+      "role": "QA Engineer",
+      "hourlyRate": 180
+    },
+    {
+      "role": "Delivery Manager",
+      "hourlyRate": 200
+    }
+  ]
+}

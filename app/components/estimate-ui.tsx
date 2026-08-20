@@ -31,11 +31,16 @@ export function StatusBadge({ status }: { status: ProjectStatus }) {
   return <span className={`status-badge status-${status}`}><i />{statusCopy[status]}</span>;
 }
 
-export function Topbar({ eyebrow, title }: { eyebrow: string; title: string }) {
+export function Topbar({ eyebrow, title, status = "Lokalny workspace", statusNote = "dane z plików projektu" }: {
+  eyebrow: string;
+  title: string;
+  status?: string;
+  statusNote?: string;
+}) {
   return (
     <header className="topbar">
       <div><span className="page-eyebrow">{eyebrow}</span><h1>{title}</h1></div>
-      <div className="readonly-pill"><span /><strong>Read-only</strong><small>odświeżane z plików projektu</small></div>
+      <div className="workspace-pill"><span /><strong>{status}</strong><small>{statusNote}</small></div>
     </header>
   );
 }
@@ -90,7 +95,7 @@ export function ProjectTable({ projects }: { projects: Estimate[] }) {
 
 export function AgentRunCard() {
   return (
-    <aside className="panel agent-card" id="konfiguracja">
+    <aside className="panel agent-card">
       <div className="agent-card-top"><span><Bot size={20} /></span><div><strong>Ręczne uruchomienie</strong><small>Agent pracuje poza aplikacją</small></div></div>
       <p>Dodaj brief do <code>projects/&lt;slug&gt;/input</code>, a następnie poproś agenta o wykonanie skillu:</p>
       <div className="command-box"><span>›</span><code>$estimate-project projects/&lt;slug&gt;</code></div>
@@ -146,27 +151,6 @@ export function ArtifactStrip() {
         <div key={file}><span><CircleCheck size={15} /></span><span><strong>{file}</strong><small>{label}</small></span></div>
       ))}
     </div>
-  );
-}
-
-export function RatesPanel({ estimate }: { estimate: Estimate }) {
-  return (
-    <section className="rates-section" id="stawki">
-      <div className="section-heading">
-        <span className="section-kicker">Stawki użyte przez agenta</span>
-        <h2>Baza kosztowa tej wyceny</h2>
-        <p>Wartości są odczytywane z artefaktu i nie można ich zmienić w panelu.</p>
-      </div>
-      <div className="rates-grid">
-        {estimate.rates.map((rate) => (
-          <article className="panel rate-card" key={rate.role}>
-            <span>{initials(rate.role)}</span>
-            <div><strong>{rate.role}</strong><small>stawka godzinowa</small></div>
-            <strong>{formatMoney(rate.hourlyRate, estimate.project.currency)}<small>/h</small></strong>
-          </article>
-        ))}
-      </div>
-    </section>
   );
 }
 
